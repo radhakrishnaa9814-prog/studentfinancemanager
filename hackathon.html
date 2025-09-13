@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Finance Manager</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #1565c0;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    #container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 20px auto;
+      display: grid;
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #1565c0;
+    }
+    input, select {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+    button {
+      background: #1565c0;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    button:hover {
+      background: #0d47a1;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+
+<header>💸 Student Finance Manager</header>
+
+<div id="container">
+
+  <div class="card">
+    <h3>➕ Add Expense</h3>
+    <input type="text" id="expense-name" placeholder="Expense Name (e.g., Lunch)">
+    <input type="number" id="expense-amount" placeholder="Amount (₹)">
+    <select id="expense-category">
+      <option value="Food">Food</option>
+      <option value="Transport">Transport</option>
+      <option value="Books">Books</option>
+      <option value="Entertainment">Entertainment</option>
+      <option value="Other">Other</option>
+    </select>
+    <button onclick="addExpense()">Add</button>
+  </div>
+
+  <div class="card">
+    <h3>📊 Expense Tracker</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Amount (₹)</th>
+          <th>Category</th>
+        </tr>
+      </thead>
+      <tbody id="expense-table">
+        <tr><td colspan="3">No expenses recorded</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Budget & Analytics</h3>
+    <p>Monthly Budget: ₹5000</p>
+    <p id="total-spent">Total Spent: ₹0</p>
+    <p id="budget-status">✅ You are within budget</p>
+  </div>
+
+</div>
+
+<script>
+  let totalSpent = 0;
+
+  function addExpense() {
+    const name = document.getElementById("expense-name").value;
+    const amount = parseInt(document.getElementById("expense-amount").value);
+    const category = document.getElementById("expense-category").value;
+
+    if (!name || !amount) {
+      alert("Please enter valid expense details!");
+      return;
+    }
+
+    const table = document.getElementById("expense-table");
+    if (table.rows[0].cells[0].innerText === "No expenses recorded") {
+      table.deleteRow(0);
+    }
+
+    const row = table.insertRow();
+    row.insertCell(0).innerText = name;
+    row.insertCell(1).innerText = "₹" + amount;
+    row.insertCell(2).innerText = category;
+
+    totalSpent += amount;
+    document.getElementById("total-spent").innerText = "Total Spent: ₹" + totalSpent;
+
+    if (totalSpent > 5000) {
+      document.getElementById("budget-status").innerText = "⚠ Over Budget! Please reduce expenses.";
+      document.getElementById("budget-status").style.color = "red";
+    } else {
+      document.getElementById("budget-status").innerText = "✅ You are within budget";
+      document.getElementById("budget-status").style.color = "green";
+    }
+
+    document.getElementById("expense-name").value = "";
+    document.getElementById("expense-amount").value = "";
+  }
+</script>
+
+</body>
+</html>
